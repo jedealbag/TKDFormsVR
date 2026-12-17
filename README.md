@@ -109,6 +109,16 @@ Ideas abiertas, ordenadas por impacto:
 
 Para proponer cambios: abre un *issue* o manda un *pull request* contra `main`.
 
+## Referencias
+
+- [Prototyping VR interactions in Unity with Muse Code + Meta VR CLI](https://developers.meta.com/vr/blog/muse-code-meta-vr-cli-unity/)
+  (Meta Horizon OS Developers) — flujo para prototipar en **Unity** con un
+  agente de código: **Meta VR CLI** (`metavr`) busca la documentación oficial
+  vía MCP, **Unity CLI + Unity Pipeline** deja al agente inspeccionar la
+  escena abierta, y se prueba en **Meta XR Simulator** sin visor. Útil si el
+  proyecto pasa del prototipo WebXR a una app nativa en Unity (mejores
+  animaciones/modelos con rig, Interaction SDK, etc.).
+
 ## Publicación
 
 El sitio se sirve con **GitHub Pages** desde la rama `main`, carpeta `/(root)`:
