@@ -23,7 +23,7 @@ que alguien que **nunca ha visto la forma** pueda seguirla.
 
 ## Estado actual
 
-- ✅ Forma completa: **Taegeuk Il Jang** (18 movimientos)
+- ✅ Forma completa: **Pal Gwe Oh Jang** (Palgwe 5, 35 movimientos)
 - ✅ Instructor sombra en espejo (demuestra brazos, posturas y patadas)
 - ✅ Narración paso a paso: giro (izq/der), pie que va al frente, técnica
 - ✅ Calibración de mirada inicial
@@ -56,13 +56,14 @@ proceso de build.
 
 ## Datos de la forma
 
-La secuencia vive en el arreglo `MOVES` dentro de `index.html`. Cada paso es
-un objeto así:
+La forma activa vive en el objeto `FORM` dentro de `index.html`
+(`name`, `split` = último movimiento de la primera mitad, y `moves`).
+`MOVES` apunta a `FORM.moves`. Cada paso es un objeto así:
 
 ```js
 {
   n: 1,                          // número de movimiento
-  dir: -90,                      // giro respecto al paso anterior (grados)
+  dir: -90,                      // orientación absoluta respecto a la mirada inicial (grados, negativo = izquierda)
   side: 'left',                  // lado que ejecuta la técnica
   kind: 'low',                   // tipo: 'low' | 'punch' | 'high' | 'inside' | 'kick'
   travel: 'GIRA 90° A LA IZQUIERDA', // instrucción de desplazamiento (HUD)
@@ -73,8 +74,9 @@ un objeto así:
 }
 ```
 
-Para **agregar otra forma** (p. ej. Taegeuk Yi Jang) basta con definir un nuevo
-arreglo con este mismo esquema y un selector en el menú inicial.
+Para **agregar otra forma** (p. ej. Pal Gwe Yuk Jang) basta con definir otro
+objeto `FORM` con este mismo esquema y un selector en el menú inicial.
+Los textos de la pantalla de inicio todavía nombran la forma a mano.
 
 ## Cómo funciona por dentro
 
@@ -100,8 +102,8 @@ Ideas abiertas, ordenadas por impacto:
    impactos, modelos de uniforme (dobok).
 3. **Narración por voz** — hoy las instrucciones son texto en el HUD;
    `speechSynthesis` (Web Speech API) podría leerlas en español.
-4. **Más formas** — Taegeuk 2–8, palgwe, o formas de otros estilos usando el
-   esquema `MOVES`.
+4. **Más formas** — los demás palgwe, o formas de otros estilos usando el
+   esquema `FORM`.
 5. **Evaluación** — comparar la pose del usuario (vía controles/cámara) con
    la del instructor y dar puntuación.
 6. **Modo espejo real** — usar la cámara del Quest (passthrough) es
