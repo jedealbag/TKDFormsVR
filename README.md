@@ -23,7 +23,8 @@ que alguien que **nunca ha visto la forma** pueda seguirla.
 
 ## Estado actual
 
-- ✅ Forma completa: **Pal Gwe Il Jang** (Palgwe 1, 20 movimientos, Yellow Belt A)
+- ✅ **Pal Gwe Il Jang** (Palgwe 1, 20 movimientos, Yellow Belt A)
+- ✅ **Pal Gwe Ee Jang** (Palgwe 2, 20 movimientos, Yellow Belt B)
 - ✅ Selector de forma en la pantalla de inicio
 - ✅ Instructor sombra en espejo (demuestra brazos, posturas y patadas)
 - ✅ Narración paso a paso: giro (izq/der), pie que va al frente, técnica
