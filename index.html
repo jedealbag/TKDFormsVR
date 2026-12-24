@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
 body.inxr #ui{display:none}
 h1{font-size:29px;line-height:1.15;margin:6px 0 5px}.sub{color:var(--mut);margin:0 0 18px;line-height:1.5}.kor{font-size:13px;color:var(--mut);letter-spacing:.15em}
 .card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px;margin:12px 0}.card h2{font-size:14px;margin:0 0 10px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
-.opts{display:flex;gap:10px;flex-wrap:wrap}.opt{flex:1 1 145px;border:2px solid var(--edge);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--opt);color:var(--txt);text-align:left;font:inherit}.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}.opt:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}.opt b{display:block;font-size:15px;margin-bottom:2px}.opt span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block}
+.opts{display:flex;gap:10px;flex-wrap:wrap}.opt{flex:1 1 145px;border:2px solid var(--edge);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--opt);color:var(--txt);text-align:left;font:inherit}.opt:disabled{opacity:.55;cursor:default}.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}.opt:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}.opt b{display:block;font-size:15px;margin-bottom:2px}.opt span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block}
 .session-line{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.session-line strong{font-size:17px}.session-line span{color:var(--mut);font-size:13px}.move-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.move-tags span{font-size:12px;padding:5px 8px;border-radius:6px;background:var(--opt);border:1px solid var(--edge);color:var(--mut)}
 .coach-note{display:flex;align-items:center;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid var(--rule);color:var(--mut);font-size:13px;line-height:1.45}.coach-note b{color:var(--txt)}.coach-dot{width:10px;height:10px;flex:0 0 auto;border-radius:50%;background:#2fb7d6;box-shadow:0 0 0 4px color-mix(in srgb,#2fb7d6 18%,transparent)}
 .warn{background:var(--warn);border:1px solid var(--warn-edge);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:14px;line-height:1.55}.warn b{color:var(--acc)}
@@ -32,7 +32,9 @@ ol.steps{margin:8px 0;padding-left:22px;font-size:14.5px;line-height:1.7}
 <main id="ui">
   <div class="kor">태권도 · POOMSAE GUIADO</div>
   <h1>Practica formas en realidad virtual</h1>
-  <p class="sub">Sigue los 18 movimientos de <b>Taegeuk Il Jang</b> junto a un instructor sombra que demuestra cada postura, giro y técnica dentro del visor. Antes de cada técnica verás si debes girar o avanzar y qué pie va al frente. Los controles se usan en las manos; el prototipo guía el recorrido y aproxima la posición de brazos y orientación.</p>
+  <p class="sub">Sigue los <span id="introCount"></span> movimientos de <b id="introName"></b> (<span id="introAlt"></span>) junto a un instructor sombra que demuestra cada postura, giro y técnica dentro del visor. Antes de cada técnica verás si debes girar o avanzar y qué pie va al frente. Los controles se usan en las manos; el prototipo guía el recorrido y aproxima la posición de brazos y orientación.</p>
+
+  <section class="card"><h2>Forma</h2><div class="opts" id="formOpts"></div></section>
 
   <section class="card"><h2>Tipo de práctica</h2><div class="opts" id="modeOpts">
     <button class="opt sel" type="button" data-v="learn"><b>Aprender</b><span>Espera hasta alcanzar la guía de mano. El gatillo confirma patadas o permite continuar.</span></button>
@@ -40,9 +42,9 @@ ol.steps{margin:8px 0;padding-left:22px;font-size:14.5px;line-height:1.7}
   </div></section>
 
   <section class="card"><h2>Tramo</h2><div class="opts" id="sectionOpts">
-    <button class="opt sel" type="button" data-v="full"><b>Forma completa</b><span>Movimientos 1–18, con kihap final.</span></button>
-    <button class="opt" type="button" data-v="first"><b>Primera mitad</b><span>Movimientos 1–10 para memorizar el inicio.</span></button>
-    <button class="opt" type="button" data-v="last"><b>Segunda mitad</b><span>Movimientos 11–18, bloqueos altos y patadas.</span></button>
+    <button class="opt sel" type="button" data-v="full"><b>Forma completa</b><span id="secFull"></span></button>
+    <button class="opt" type="button" data-v="first"><b>Primera mitad</b><span id="secFirst"></span></button>
+    <button class="opt" type="button" data-v="last"><b>Segunda mitad</b><span id="secLast"></span></button>
   </div></section>
 
   <section class="card"><h2>Cadencia</h2><div class="opts" id="paceOpts">
@@ -51,22 +53,22 @@ ol.steps{margin:8px 0;padding-left:22px;font-size:14.5px;line-height:1.7}
     <button class="opt" type="button" data-v="2.2"><b>Continua · 2.2 s</b></button>
   </div></section>
 
-  <section class="card"><h2>Sesión preparada</h2><div class="session-line"><div><strong>Taegeuk Il Jang</strong><span>18 movimientos · nivel inicial</span></div><span id="sessionSummary">Forma completa · 3 s por movimiento</span></div><div class="move-tags"><span>Ap sogi</span><span>Ap kubi</span><span>Arae makki</span><span>Momtong jireugi</span><span>Momtong an makki</span><span>Olgul makki</span><span>Ap chagi</span></div><div class="coach-note"><span class="coach-dot"></span><span><b>Instructor sombra activo.</b> Antes de cada técnica, una indicación grande marca el giro o avance y el pie que debes llevar al frente.</span></div></section>
+  <section class="card"><h2>Sesión preparada</h2><div class="session-line"><div><strong id="sesName"></strong><span id="sesMeta"></span></div><span id="sessionSummary">Forma completa · 3 s por movimiento</span></div><div class="move-tags" id="formTags"></div><div class="coach-note"><span class="coach-dot"></span><span><b>Instructor sombra activo.</b> Antes de cada técnica, una indicación grande marca el giro o avance y el pie que debes llevar al frente.</span></div></section>
 
   <div class="warn"><b>Seguridad primero:</b> despeja un área de al menos 2 × 2 m, activa el límite de seguridad y usa las correas de muñeca. Practica sin golpear objetos; el visor no puede comprobar la colocación exacta de los pies.</div>
 
-  <section class="card"><h2>Cómo se practica en VR</h2><ol class="steps"><li>El primer movimiento empieza con <b>giro a la izquierda y pie izquierdo al frente</b>; no lances el bloqueo antes del giro.</li><li>En cada paso, sigue la indicación <b>Gira / Avanza</b> y el pie que aparece debajo. Después copia al <b>instructor sombra</b> de frente, como en un espejo.</li><li>Mira la <b>flecha del suelo</b> para confirmar la dirección y lleva la mano indicada al <b>aro luminoso</b>.</li><li>En las patadas, observa la demostración repetida, ejecuta el movimiento con control y pulsa el <b>gatillo</b> al terminar.</li></ol></section>
+  <section class="card"><h2>Cómo se practica en VR</h2><ol class="steps"><li id="firstTip"></li><li>En cada paso, sigue la indicación <b>Gira / Avanza</b> y el pie que aparece debajo. Después copia al <b>instructor sombra</b> de frente, como en un espejo.</li><li>Mira la <b>flecha del suelo</b> para confirmar la dirección y lleva la mano indicada al <b>aro luminoso</b>.</li><li>En las patadas, observa la demostración repetida, ejecuta el movimiento con control y pulsa el <b>gatillo</b> al terminar.</li></ol></section>
 
   <button id="enterVR" disabled>Comprobando WebXR…</button><div id="xrStatus" role="status" aria-live="polite"></div>
   <section class="card" id="results"><h2>Última pasada</h2><div id="resultsBody"></div></section>
-  <div class="foot">Prototipo WebXR · La guía de posición es aproximada y complementa, no sustituye, la corrección de un instructor.<br><a href="http://lehightaekwondo.com/poomse/taegeuk_il_jang/index.shtml" target="_blank" rel="noopener">Referencia de la secuencia Taegeuk Il Jang</a></div>
+  <div class="foot">Prototipo WebXR · La guía de posición es aproximada y complementa, no sustituye, la corrección de un instructor.<br><a id="formRef" target="_blank" rel="noopener"></a></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const cfg={mode:'learn',section:'full',pace:3};
 function bindOpts(id,key,parse){const el=$(id);el.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{el.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');cfg[key]=parse?parse(o.dataset.v):o.dataset.v;updateSummary()}))}
 bindOpts('modeOpts','mode');bindOpts('sectionOpts','section');bindOpts('paceOpts','pace',Number);
-function updateSummary(){const s=cfg.section==='full'?'Forma completa':cfg.section==='first'?'Movimientos 1–10':'Movimientos 11–18';$('sessionSummary').textContent=s+' · '+cfg.pace+' s por movimiento'}
+function updateSummary(){const s=cfg.section==='full'?'Forma completa':cfg.section==='first'?'Movimientos 1–'+FORM.split:'Movimientos '+(FORM.split+1)+'–'+MOVES.length;$('sessionSummary').textContent=s+' · '+cfg.pace+' s por movimiento'}
 function setStatus(t){$('xrStatus').textContent=t}
 let AC=null;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
@@ -92,27 +94,53 @@ const panelMat=new THREE.MeshBasicMaterial({color:0xf4f7ff});[[-2.5,-2.5],[2.5,-
 const banner=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.15),new THREE.MeshBasicMaterial({map:bannerTexture()}));banner.position.set(0,2.6,-5.93);scene.add(banner)
 }
 
-const MOVES=[
-{n:1,dir:-90,side:'left',kind:'low',travel:'GIRA 90° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo bajo izquierdo',stance:'Ap sogi izquierdo'},
-{n:2,dir:-90,side:'right',kind:'punch',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Puño medio derecho',stance:'Ap sogi derecho'},
-{n:3,dir:90,side:'right',kind:'low',travel:'GIRA 180° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo bajo derecho',stance:'Ap sogi derecho'},
-{n:4,dir:90,side:'left',kind:'punch',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Puño medio izquierdo',stance:'Ap sogi izquierdo'},
+// Formas. dir = orientación absoluta respecto a la mirada inicial (grados; negativo = izquierda).
+// split = último movimiento de la primera mitad. ready:false = guardada, no aparece en el selector.
+const FORMS=[
+{id:'il',ready:true,name:'Pal Gwe Il Jang',alt:'Palgwe 1',belt:'Yellow Belt A',split:8,
+full:'con kihap en el 8 y en el 16.',first:'inicio y línea central al frente.',last:'cuchillos de mano, línea de regreso y cierre.',
+tip:'El primer movimiento es un <b>giro a la izquierda con el pie izquierdo al frente</b>. Termina de girar antes de lanzar el bloqueo.',
+tags:['Ap kubi','Dwit kubi','Arae makki','Momtong an makki','Sonnal makki','Sonnal chigi','Momtong jireugi'],
+ref:'https://www.youtube.com/watch?v=iDuyHiJ2la0',refText:'Video de referencia: Pal Gwe Il Jang',moves:[
+{n:1,dir:-90,side:'left',kind:'low',travel:'GIRA 90° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo bajo izquierdo',stance:'Ap kubi izquierdo'},
+{n:2,dir:-90,side:'right',kind:'inside',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo medio interior derecho',stance:'Ap kubi derecho'},
+{n:3,dir:90,side:'right',kind:'low',travel:'GIRA 180° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo bajo derecho',stance:'Ap kubi derecho'},
+{n:4,dir:90,side:'left',kind:'inside',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo medio interior izquierdo',stance:'Ap kubi izquierdo'},
 {n:5,dir:0,side:'left',kind:'low',travel:'GIRA 90° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo bajo izquierdo',stance:'Ap kubi izquierdo'},
-{n:6,dir:0,side:'right',kind:'punch',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Puño medio derecho',stance:'Ap kubi derecho'},
-{n:7,dir:90,side:'left',kind:'inside',travel:'GIRA 90° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo medio interior izquierdo',stance:'Ap sogi derecho'},
-{n:8,dir:90,side:'right',kind:'punch',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Puño medio derecho',stance:'Ap sogi izquierdo'},
-{n:9,dir:-90,side:'right',kind:'inside',travel:'GIRA 180° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo medio interior derecho',stance:'Ap sogi izquierdo'},
-{n:10,dir:-90,side:'left',kind:'punch',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Puño medio izquierdo',stance:'Ap sogi derecho'},
-{n:11,dir:0,side:'right',kind:'low',travel:'GIRA 90° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo bajo derecho',stance:'Ap kubi derecho'},
-{n:12,dir:0,side:'left',kind:'punch',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Puño medio izquierdo',stance:'Ap kubi izquierdo'},
-{n:13,dir:-90,side:'left',kind:'high',travel:'GIRA 90° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo alto izquierdo',stance:'Ap sogi izquierdo'},
-{n:14,dir:-90,side:'right',kind:'kick',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Patada frontal + puño derecho',stance:'Ap sogi derecho'},
-{n:15,dir:90,side:'right',kind:'high',travel:'GIRA 180° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo alto derecho',stance:'Ap sogi derecho'},
-{n:16,dir:90,side:'left',kind:'kick',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Patada frontal + puño izquierdo',stance:'Ap sogi izquierdo'},
-{n:17,dir:0,side:'left',kind:'low',travel:'GIRA 90° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo bajo izquierdo',stance:'Ap kubi izquierdo'},
-{n:18,dir:0,side:'right',kind:'punch',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Puño medio derecho · KIHAP',stance:'Ap kubi derecho'}
+{n:6,dir:0,side:'right',kind:'inside',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo medio interior derecho',stance:'Ap kubi derecho'},
+{n:7,dir:0,side:'left',kind:'inside',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo medio interior izquierdo',stance:'Ap kubi izquierdo'},
+{n:8,dir:0,side:'right',kind:'punch',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Puño medio derecho · KIHAP',stance:'Ap kubi derecho'},
+{n:9,dir:90,side:'left',kind:'inside',travel:'GIRA 270° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo medio con cuchillo de mano izquierdo',stance:'Dwit kubi · peso atrás'},
+{n:10,dir:90,side:'right',kind:'inside',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo medio interior derecho',stance:'Dwit kubi · peso atrás'},
+{n:11,dir:-90,side:'right',kind:'inside',travel:'GIRA 180° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo medio con cuchillo de mano derecho',stance:'Dwit kubi · peso atrás'},
+{n:12,dir:-90,side:'left',kind:'inside',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo medio interior izquierdo',stance:'Dwit kubi · peso atrás'},
+{n:13,dir:180,side:'left',kind:'low',travel:'GIRA 90° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo bajo izquierdo',stance:'Ap kubi izquierdo'},
+{n:14,dir:180,side:'right',kind:'inside',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Golpe con cuchillo de mano derecho',stance:'Ap kubi derecho'},
+{n:15,dir:180,side:'left',kind:'inside',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Golpe con cuchillo de mano izquierdo',stance:'Ap kubi izquierdo'},
+{n:16,dir:180,side:'right',kind:'punch',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Puño medio derecho · KIHAP',stance:'Ap kubi derecho'},
+{n:17,dir:-90,side:'left',kind:'low',travel:'GIRA 270° A LA IZQUIERDA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo bajo izquierdo',stance:'Ap kubi izquierdo'},
+{n:18,dir:-90,side:'right',kind:'inside',travel:'AVANZA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo medio interior derecho',stance:'Ap kubi derecho'},
+{n:19,dir:90,side:'right',kind:'low',travel:'GIRA 180° A LA DERECHA',leadSide:'right',lead:'PIE DERECHO AL FRENTE',tech:'Bloqueo bajo derecho',stance:'Ap kubi derecho'},
+{n:20,dir:90,side:'left',kind:'inside',travel:'AVANZA',leadSide:'left',lead:'PIE IZQUIERDO AL FRENTE',tech:'Bloqueo medio interior izquierdo',stance:'Ap kubi izquierdo'}
+]}
 ];
-function activeMoves(){return cfg.section==='first'?MOVES.slice(0,10):cfg.section==='last'?MOVES.slice(10):MOVES.slice()}
+let FORM,MOVES;
+function selectForm(id){
+  FORM=FORMS.find(f=>f.id===id);MOVES=FORM.moves;
+  const n=MOVES.length,set=(k,t)=>{$(k).textContent=t};
+  set('introCount',n);set('introName',FORM.name);set('introAlt',FORM.alt);
+  set('secFull','Movimientos 1–'+n+', '+FORM.full);set('secFirst','Movimientos 1–'+FORM.split+': '+FORM.first);set('secLast','Movimientos '+(FORM.split+1)+'–'+n+': '+FORM.last);
+  set('sesName',FORM.name);set('sesMeta',[n+' movimientos',FORM.alt,FORM.belt].filter(Boolean).join(' · '));
+  $('formTags').replaceChildren(...FORM.tags.map(t=>{const s=document.createElement('span');s.textContent=t;return s}));
+  $('firstTip').innerHTML=FORM.tip;$('formRef').href=FORM.ref;set('formRef',FORM.refText);
+  $('formOpts').querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.v===id));updateSummary()
+}
+function formButton(v,title,sub){const b=document.createElement('button'),t=document.createElement('b'),s=document.createElement('span');b.type='button';b.className='opt';b.dataset.v=v;t.textContent=title;s.textContent=sub;b.append(t,s);$('formOpts').append(b);return b}
+FORMS.filter(f=>f.ready).forEach(f=>formButton(f.id,f.name,[f.alt,f.belt,f.moves.length+' movimientos'].filter(Boolean).join(' · ')).addEventListener('click',()=>selectForm(f.id)));
+formButton('','Pal Gwe Ee Jang','Palgwe 2 · Yellow Belt B · Próximamente').disabled=true;
+selectForm('il');
+function activeMoves(){return cfg.section==='first'?MOVES.slice(0,FORM.split):cfg.section==='last'?MOVES.slice(FORM.split):MOVES.slice()}
+function sectionStartDir(){return cfg.section==='last'?MOVES[FORM.split-1].dir:0}
 
 const controllers=[];
 for(let i=0;i<2;i++){
@@ -176,7 +204,7 @@ function setCoachPose(m,t){
 }
 
 const hudC=document.createElement('canvas');hudC.width=768;hudC.height=460;const hudG=hudC.getContext('2d'),hudTex=canvasTex(hudC),hud=new THREE.Mesh(new THREE.PlaneGeometry(1.65,.99),new THREE.MeshBasicMaterial({map:hudTex,transparent:true,depthTest:false}));hud.visible=false;scene.add(hud);
-function drawHUD(){const g=hudG,m=G.moves[G.idx];g.clearRect(0,0,768,460);g.fillStyle='rgba(6,10,22,.92)';rr(g,4,4,760,452,28);g.fill();g.strokeStyle='#e8b93c';g.lineWidth=4;rr(g,4,4,760,452,28);g.stroke();g.textAlign='center';g.fillStyle='#9aa6c7';g.font='600 28px system-ui,sans-serif';g.fillText('TAEGEUK IL JANG',384,46);if(!m)return;g.fillStyle='#fff';g.font='bold 55px system-ui,sans-serif';g.fillText('MOVIMIENTO '+m.n,384,106);g.fillStyle='#ffd75e';g.font='bold 36px system-ui,sans-serif';g.fillText(m.travel,384,158);g.fillStyle='#fff';g.font='bold 29px system-ui,sans-serif';g.fillText(m.lead,384,201);g.fillStyle='#37e0ff';g.font='bold 34px system-ui,sans-serif';wrapText(g,m.tech,384,252,680,38);g.fillStyle='#c9d3ec';g.font='600 27px system-ui,sans-serif';g.fillText(m.stance,384,321);g.fillStyle='#37e0ff';g.font='bold 25px system-ui,sans-serif';const hint=m.kind==='kick'?'PATADA CONTROLADA · GATILLO AL TERMINAR':cfg.mode==='learn'?'DESPUÉS, LLEVA LA MANO AL ARO':'DESPUÉS, SIGUE EL PULSO · '+Math.ceil(G.stepLeft)+' s';g.fillText(hint,384,373);g.fillStyle='#9aa6c7';g.font='600 23px system-ui,sans-serif';g.fillText((G.idx+1)+' / '+G.moves.length+'   ·   LIMPIOS '+G.clean+'   ·   GATILLO PARA OMITIR',384,422);hudTex.needsUpdate=true}
+function drawHUD(){const g=hudG,m=G.moves[G.idx];g.clearRect(0,0,768,460);g.fillStyle='rgba(6,10,22,.92)';rr(g,4,4,760,452,28);g.fill();g.strokeStyle='#e8b93c';g.lineWidth=4;rr(g,4,4,760,452,28);g.stroke();g.textAlign='center';g.fillStyle='#9aa6c7';g.font='600 28px system-ui,sans-serif';g.fillText(FORM.name.toUpperCase(),384,46);if(!m)return;g.fillStyle='#fff';g.font='bold 55px system-ui,sans-serif';g.fillText('MOVIMIENTO '+m.n,384,106);g.fillStyle='#ffd75e';g.font='bold 36px system-ui,sans-serif';g.fillText(m.travel,384,158);g.fillStyle='#fff';g.font='bold 29px system-ui,sans-serif';g.fillText(m.lead,384,201);g.fillStyle='#37e0ff';g.font='bold 34px system-ui,sans-serif';wrapText(g,m.tech,384,252,680,38);g.fillStyle='#c9d3ec';g.font='600 27px system-ui,sans-serif';g.fillText(m.stance,384,321);g.fillStyle='#37e0ff';g.font='bold 25px system-ui,sans-serif';const hint=m.kind==='kick'?'PATADA CONTROLADA · GATILLO AL TERMINAR':cfg.mode==='learn'?'DESPUÉS, LLEVA LA MANO AL ARO':'DESPUÉS, SIGUE EL PULSO · '+Math.ceil(G.stepLeft)+' s';g.fillText(hint,384,373);g.fillStyle='#9aa6c7';g.font='600 23px system-ui,sans-serif';g.fillText((G.idx+1)+' / '+G.moves.length+'   ·   LIMPIOS '+G.clean+'   ·   GATILLO PARA OMITIR',384,422);hudTex.needsUpdate=true}
 function wrapText(g,text,x,y,maxWidth,lineHeight){const words=text.split(' ');let line='';for(let n=0;n<words.length;n++){const test=line+words[n]+' ';if(g.measureText(test).width>maxWidth&&n>0){g.fillText(line,x,y);line=words[n]+' ';y+=lineHeight}else line=test}g.fillText(line,x,y)}
 
 const bigC=document.createElement('canvas');bigC.width=512;bigC.height=256;const bigG=bigC.getContext('2d'),bigTex=canvasTex(bigC),bigSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:bigTex,transparent:true,depthTest:false}));bigSprite.scale.set(1.5,.75,1);bigSprite.visible=false;scene.add(bigSprite);
@@ -194,7 +222,7 @@ function facingAlignment(m){viewerPose(_viewPos,_headDir);_headDir.y=0;_headDir.
 function currentAlignment(){const m=G.moves[G.idx];if(!m||m.kind==='kick')return false;const c=ctrl(m.side);c.getWorldPosition(_hand);return facingAlignment(m)&&_hand.distanceTo(_target)<.29}
 function showMove(){const m=G.moves[G.idx];if(!m){endGame();return}G.prevDir=G.idx?G.moves[G.idx-1].dir:0;G.stepLeft=cfg.pace;G.demoT=0;positionCoach(m.dir,false);setCoachPose(m,0);positionCue();drawHUD();bigText(m.travel,'#ffd75e',1.15,m.lead);sfx.step()}
 function confirmMove(manual){if(G.state!=='playing')return;const m=G.moves[G.idx];const aligned=m.kind==='kick'?facingAlignment(m):currentAlignment();if(manual)G.manual++;if(aligned)G.clean++;else if(manual)G.skipped++;G.completed++;if(aligned){sfx.good();buzz(m.side);bigText('BIEN','#72d6aa',.45)}G.idx++;if(G.idx>=G.moves.length){endGame();return}showMove()}
-function calibrate(){viewerPose(_viewPos,_headDir);G.center.set(_viewPos.x,0,_viewPos.z);_headDir.y=0;if(_headDir.lengthSq()<1e-4)_headDir.set(0,0,-1);_headDir.normalize();G.baseYaw=Math.atan2(-_headDir.x,-_headDir.z);if(cfg.section==='last')G.baseYaw+=Math.PI/2;startRing.position.x=G.center.x;startRing.position.z=G.center.z;positionCoach(cfg.section==='last'?-90:0,true);setCoachPose(null,0)}
+function calibrate(){viewerPose(_viewPos,_headDir);G.center.set(_viewPos.x,0,_viewPos.z);_headDir.y=0;if(_headDir.lengthSq()<1e-4)_headDir.set(0,0,-1);_headDir.normalize();G.baseYaw=Math.atan2(-_headDir.x,-_headDir.z);G.baseYaw+=sectionStartDir()*Math.PI/180;startRing.position.x=G.center.x;startRing.position.z=G.center.z;positionCoach(sectionStartDir(),true);setCoachPose(null,0)}
 function startGame(){G.moves=activeMoves();G.idx=0;G.clean=0;G.completed=0;G.manual=0;G.skipped=0;G.prevDir=0;G.state='countdown';G.cd=3;G.cdShown=99;G.bigT=0;G.endT=0;hud.visible=true;resPanel.visible=false;targetGroup.visible=false;arrow.visible=false;pathLine.visible=false;coach.visible=false}
 function endGame(){G.state='done';G.endT=8;targetGroup.visible=false;arrow.visible=false;pathLine.visible=false;coach.visible=false;hud.visible=false;bigSprite.visible=false;showResultsVR();sfx.finish()}
 function showResultsHTML(){const pct=G.moves.length?Math.round(100*G.clean/G.moves.length):0;$('resultsBody').innerHTML='<div class="stat"><span>Movimientos realizados</span><b>'+G.completed+' / '+G.moves.length+'</b></div><div class="stat"><span>Alineados con la guía</span><b>'+G.clean+' · '+pct+'%</b></div><div class="stat"><span>Confirmados con gatillo</span><b>'+G.manual+'</b></div><div class="stat"><span>Próximo paso</span><b>Repetir antes de subir la cadencia</b></div>';$('results').style.display='block';setStatus('Pasada terminada. Revisa el resumen y vuelve a entrar cuando quieras.')}
@@ -227,7 +255,7 @@ renderer.setAnimationLoop(()=>{
   const dt=Math.min(.05,clock.getDelta()),presenting=renderer.xr.isPresenting;pulseT+=dt;targetRing.scale.setScalar(1+.08*Math.sin(pulseT*5));targetCore.material.opacity=.62+.18*Math.sin(pulseT*5);
   if(!presenting){orbitT+=dt*.12;camera.position.set(Math.sin(orbitT)*3.4,1.7,Math.cos(orbitT)*3.4);camera.lookAt(0,1.1,0)}
   else if(G.state==='countdown'){
-    if(G.cd===3)calibrate();positionCoach(0,false);G.cd-=dt;const n=Math.ceil(G.cd);
+    if(G.cd===3)calibrate();positionCoach(sectionStartDir(),false);G.cd-=dt;const n=Math.ceil(G.cd);
     if(n!==G.cdShown&&n>=0){G.cdShown=n;if(n>0){bigText(String(n));sfx.count()}else bigText('JOONBI','#ffd75e',.9)}
     if(G.cd<=0){G.state='playing';showMove()}
   }else if(G.state==='playing'){
